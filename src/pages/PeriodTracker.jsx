@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { storage, formatDate } from '../utils/storage';
 import { cyclePhases, getCurrentPhase } from '../data/periodDiet';
+import PunchBuddy from '../components/PunchBuddy';
 
 export default function PeriodTracker() {
     const [lastDate, setLastDate] = useState('');
@@ -239,6 +240,22 @@ export default function PeriodTracker() {
                     </div>
                 </motion.div>
             )}
+
+            {/* Punch Buddy - Stress Relief */}
+            <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.45 }}
+                className="card mb-6"
+            >
+                <h3 className="font-semibold text-gray-700 mb-4 flex items-center gap-2 justify-center">
+                    <span>😤</span> Feeling Irritated? / गुस्सा आ रहा है?
+                </h3>
+                <p className="text-center text-xs text-gray-400 mb-4">
+                    Punch this buddy to let out your frustration! 🥊
+                </p>
+                <PunchBuddy />
+            </motion.div>
 
             {/* Diet Plan Section */}
             {lastDate && (
